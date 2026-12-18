@@ -77,7 +77,7 @@ export default {
     }
   },
   mounted() {
-    this.theme = document.documentElement.getAttribute('data-theme') || 'light';
+    this.theme = document.documentElement.getAttribute('data-theme') || 'dark';
     this.checkCookieConsent();
   },
   methods: {
