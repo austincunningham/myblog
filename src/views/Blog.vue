@@ -1,6 +1,10 @@
 <template>
   <div class="blog">
-    <router-view></router-view>
+    <div class="reading-progress" :style="{ transform: `scaleX(${progress})` }"></div>
+    <router-link to="/" class="blog__back">← All posts</router-link>
+    <article class="blog__content">
+      <router-view></router-view>
+    </article>
     <script
       type="application/javascript"
       defer
@@ -19,6 +23,7 @@
       crossorigin="anonymous"
       async
     ></script>
+    <router-link to="/" class="blog__back blog__back--bottom">← All posts</router-link>
   </div>
 </template>
 <script>
@@ -26,6 +31,29 @@ import BLOGENTRIES from "../static/bloglist.json";
 
 export default {
   name: "Blog",
+  data() {
+    return {
+      progress: 0,
+    };
+  },
+  mounted() {
+    window.addEventListener("scroll", this.updateProgress, { passive: true });
+    window.addEventListener("resize", this.updateProgress, { passive: true });
+    this.updateProgress();
+  },
+  beforeDestroy() {
+    window.removeEventListener("scroll", this.updateProgress);
+    window.removeEventListener("resize", this.updateProgress);
+  },
+  methods: {
+    updateProgress() {
+      const el = document.documentElement;
+      const scrollable = el.scrollHeight - el.clientHeight;
+      this.progress = scrollable > 0
+        ? Math.min(1, Math.max(0, el.scrollTop / scrollable))
+        : 0;
+    },
+  },
   metaInfo() {
     const currentRoute = this.$route.name;
     const currentPath = this.$route.path;
@@ -40,9 +68,7 @@ export default {
     if (currentYear && BLOGENTRIES[currentYear]) {
       blogPost = BLOGENTRIES[currentYear].find(post => post.id === postId);
     }
-    
-    console.log('Debug meta info:', { currentRoute, currentPath, currentYear, postId, blogPost });
-    
+
     if (blogPost) {
       return {
         title: `${blogPost.title} | Austin Cunningham's Blog`,
@@ -112,47 +138,169 @@ export default {
 
 
 <style lang="scss" scoped>
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1000;
+  background: var(--brand-gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
 .blog {
-  max-width: 85vw;
-  margin: 2rem auto;
-  .back {
-    background-color: #42b883;
-    color: white;
-    margin-top: 5rem;
-    text-decoration: none;
-    padding: 10px 15px;
-    border: 1px solid currentColor;
-    border-radius: 0.5rem;
-    display: inline-block;
-    transition: all 0.3s ease;
+  max-width: 760px;
+  margin: 2.5rem auto 0;
+  padding: 0 1.25rem;
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+
     &:hover {
-      background-color: transparent;
-      color: #42b883;
+      transform: translateX(-3px);
+      border-color: var(--primary);
+    }
+
+    &--bottom {
+      margin-top: 2.5rem;
     }
   }
+
+  &__content {
+    display: block;
+    margin-top: 1.5rem;
+  }
+
   /deep/ {
     h1 {
-      font-size: 3rem;
-      margin-bottom: 0.2rem;
-      color: #42b883;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0.5rem 0 0.4rem;
+      color: var(--text);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      margin: 2.5rem 0 0.75rem;
+      padding-top: 0.5rem;
+      color: var(--text);
+    }
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin: 2rem 0 0.5rem;
+      color: var(--text);
     }
     h4 {
-      margin-bottom: 3rem;
-      color: #35495e;
+      margin: 0 0 2.5rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
+    p,
+    li {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    strong {
+      color: var(--text);
+    }
+
+    blockquote {
+      margin: 1.5rem 0;
+      padding: 0.75rem 1.25rem;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-2);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-muted);
+
+      p {
+        margin: 0;
+      }
+    }
+
+    /* inline code */
+    :not(pre) > code {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      font-size: 0.9em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--primary-strong);
+      padding: 0.15em 0.4em;
+      border-radius: 6px;
+    }
+
     pre {
       overflow-x: auto;
-      background-color: #35495e;
-      color: white;
-      border-radius: 0.7rem;
-      padding: 1rem;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin: 1.5rem 0;
+
+      code {
+        background: none;
+        border: none;
+        padding: 0;
+        color: inherit;
+      }
     }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 0.6rem 0.9rem;
+        text-align: left;
+      }
+      th {
+        background: var(--surface-2);
+        font-weight: 600;
+      }
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+
     img[src$="centerme"] {
       display: block;
-      margin: 0 auto;
+      margin: 1.5rem auto;
     }
     img {
       max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
     }
   }
 }

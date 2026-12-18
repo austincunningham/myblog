@@ -1,16 +1,16 @@
 <template>
-  <div class="ui container" style="padding: 2rem;">
-    <h1 class="ui header">Cookie Policy</h1>
-    <p><strong>Last updated:</strong> September 26, 2025</p>
-    
-    <h2 class="ui header">What Are Cookies</h2>
+  <div class="policy">
+    <h1>Cookie Policy</h1>
+    <p class="policy__meta"><strong>Last updated:</strong> September 26, 2025</p>
+
+    <h2>What Are Cookies</h2>
     <p>Cookies are small text files that are placed on your device when you visit a website. They help websites remember your preferences and improve your browsing experience.</p>
-    
-    <h2 class="ui header">Types of Cookies We Use</h2>
-    
-    <h3 class="ui header">Essential Cookies (Always Active)</h3>
+
+    <h2>Types of Cookies We Use</h2>
+
+    <h3>Essential Cookies (Always Active)</h3>
     <p>These cookies are necessary for the website to function properly and cannot be disabled.</p>
-    <table class="ui celled table">
+    <table>
       <thead>
         <tr>
           <th>Cookie/Storage Name</th>
@@ -35,9 +35,9 @@
       </tbody>
     </table>
     
-    <h3 class="ui header">Analytics Cookies (Optional)</h3>
+    <h3>Analytics Cookies (Optional)</h3>
     <p>These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously.</p>
-    <table class="ui celled table">
+    <table>
       <thead>
         <tr>
           <th>Cookie Name</th>
@@ -68,7 +68,7 @@
       </tbody>
     </table>
     
-    <h2 class="ui header">Managing Cookies</h2>
+    <h2>Managing Cookies</h2>
     <p>You can control cookies in several ways:</p>
     
     <h3>Through Our Cookie Banner</h3>
@@ -93,22 +93,20 @@
       <li>Make your new selections</li>
     </ol>
     
-    <h2 class="ui header">Third-Party Cookies</h2>
+    <h2>Third-Party Cookies</h2>
     <p>We use Google Analytics, which may set third-party cookies. You can learn more about Google's privacy practices at <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a>.</p>
-    
-    <h2 class="ui header">Updates to This Policy</h2>
+
+    <h2>Updates to This Policy</h2>
     <p>We may update this Cookie Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
-    
-    <h2 class="ui header">Contact Us</h2>
+
+    <h2>Contact Us</h2>
     <p>If you have questions about our use of cookies, please contact us:</p>
     <ul>
       <li>GitHub: <a href="https://github.com/austincunningham">@austincunningham</a></li>
       <li>Twitter: <a href="https://twitter.com/auscunningham">@auscunningham</a></li>
     </ul>
     
-    <div style="margin-top: 2rem;">
-      <router-link to="/" class="ui button">← Back to Blog</router-link>
-    </div>
+    <router-link to="/" class="policy__back">← Back to Blog</router-link>
   </div>
 </template>
 
@@ -125,11 +123,3 @@ export default {
 };
 </script>
 
-<style scoped>
-.ui.container {
-  max-width: 800px !important;
-}
-table {
-  margin: 1rem 0;
-}
-</style>

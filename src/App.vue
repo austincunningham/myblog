@@ -1,87 +1,92 @@
 <template>
   <div id="app">
-    <div id="blank"> -- </div>
-    <div class="ui grid container">
-      <!-- GDPR Cookie Consent Banner -->
-      <div class="ui floating message" id="cookieBanner" v-show="showCookieBanner" style="position: fixed; bottom: 20px; right: 20px; max-width: 400px; z-index: 1000; background: #2c3e50; color: white;">
-        <div class="header" style="color: white; margin-bottom: 10px;">
-          🍪 Cookie Consent
+    <header class="site-header">
+      <router-link to="/" class="site-header__brand">
+        <img class="site-header__logo" src="./assets/me.png" alt="Austin Cunningham" />
+        <span>Austin Cunningham</span>
+      </router-link>
+      <nav class="site-header__nav">
+        <router-link to="/" class="site-header__link">Home</router-link>
+        <a href="https://github.com/austincunningham" class="site-header__link" target="_blank" rel="noopener">GitHub</a>
+        <button
+          class="theme-toggle"
+          @click="toggleTheme"
+          :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          :title="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+        >
+          <span v-if="theme === 'dark'">☀️</span>
+          <span v-else>🌙</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <router-view></router-view>
+    </main>
+
+    <footer class="site-footer">
+      <p>© {{ year }} Austin Cunningham ·
+        <router-link to="/privacy-policy">Privacy</router-link> ·
+        <router-link to="/cookie-policy">Cookies</router-link>
+      </p>
+    </footer>
+
+    <!-- GDPR Cookie Consent Banner -->
+    <div class="cookie-banner" v-show="showCookieBanner">
+      <div class="cookie-banner__header">🍪 Cookie Consent</div>
+      <p class="cookie-banner__text">
+        We use cookies to enhance your experience and analyze site traffic. You
+        can choose which cookies to accept.
+      </p>
+
+      <div class="cookie-banner__categories">
+        <div class="cookie-banner__row">
+          <span class="cookie-banner__check">✓</span>
+          <span><strong>Essential</strong> — Required for site functionality (always active)</span>
         </div>
-        <p style="font-size: 14px; margin-bottom: 15px;">
-          We use cookies to enhance your experience and analyze site traffic. You can choose which cookies to accept.
-        </p>
-        
-        <!-- Cookie Categories -->
-        <div style="margin-bottom: 15px;">
-          <div style="margin-bottom: 8px;">
-            <div style="display: flex; align-items: center;">
-              <span style="color: #27ae60; margin-right: 8px;">✓</span>
-              <span style="font-size: 13px;"><strong>Essential</strong> - Required for site functionality (always active)</span>
-            </div>
-          </div>
-          <div style="margin-bottom: 8px;">
-            <label style="display: flex; align-items: center; cursor: pointer;">
-              <input type="checkbox" v-model="analyticsConsent" style="margin-right: 8px;">
-              <span style="font-size: 13px;"><strong>Analytics</strong> - Google Analytics for usage statistics</span>
-            </label>
-          </div>
-        </div>
-        
-        <!-- Action Buttons -->
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button @click="acceptSelected" class="ui small green button" style="flex: 1; min-width: 100px;">
-            Accept Selected
-          </button>
-          <button @click="acceptAll" class="ui small primary button" style="flex: 1; min-width: 100px;">
-            Accept All
-          </button>
-          <button @click="rejectAll" class="ui small button" style="flex: 1; min-width: 100px; background: #e74c3c; color: white;">
-            Reject All
-          </button>
-        </div>
-        
-        <div style="margin-top: 10px; text-align: center;">
-          <a href="/privacy-policy" style="color: #3498db; font-size: 12px;">Privacy Policy</a> |
-          <a href="/cookie-policy" style="color: #3498db; font-size: 12px;">Cookie Policy</a>
-        </div>
+        <label class="cookie-banner__row cookie-banner__row--toggle">
+          <input type="checkbox" v-model="analyticsConsent">
+          <span><strong>Analytics</strong> — Google Analytics for usage statistics</span>
+        </label>
       </div>
-      <script type="application/javascript" defer language="javascript">
-      (function () {
-        $(document).ready(function () {
-          $(".ui.accordion").accordion();
-          $(".basic.test.modal")
-            .modal("setting", "closable", false)
-            .modal("show");
-          $(".message .close").on("click", function () {
-            $(this).closest(".message").transition("fade");
-          });
-        });
-      })();
-    </script>
+
+      <div class="cookie-banner__actions">
+        <button @click="acceptSelected" class="cookie-banner__btn cookie-banner__btn--ghost">Accept Selected</button>
+        <button @click="acceptAll" class="cookie-banner__btn cookie-banner__btn--primary">Accept All</button>
+        <button @click="rejectAll" class="cookie-banner__btn cookie-banner__btn--reject">Reject All</button>
+      </div>
+
+      <div class="cookie-banner__links">
+        <router-link to="/privacy-policy">Privacy Policy</router-link> ·
+        <router-link to="/cookie-policy">Cookie Policy</router-link>
+      </div>
     </div>
-  <router-view></router-view>
   </div>
 </template>
 
-<!-- Global site tag (gtag.js) - Google Analytics -->
-
 <script>
-
-
 export default {
   name: 'app',
-  components:{},
+  components: {},
   data() {
     return {
       showCookieBanner: false,
       analyticsConsent: true,
-      onHover: false
+      theme: 'light',
+      year: new Date().getFullYear(),
     }
   },
   mounted() {
+    this.theme = document.documentElement.getAttribute('data-theme') || 'light';
     this.checkCookieConsent();
   },
   methods: {
+    toggleTheme() {
+      this.theme = this.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', this.theme);
+      try { localStorage.setItem('theme', this.theme); } catch (e) { /* ignore */ }
+    },
+
     checkCookieConsent() {
       const consent = localStorage.getItem('cookieConsent');
       if (!consent) {
@@ -92,25 +97,25 @@ export default {
         this.loadAnalyticsIfConsented();
       }
     },
-    
+
     acceptAll() {
       this.analyticsConsent = true;
       this.saveConsent();
       this.loadGoogleAnalytics();
     },
-    
+
     acceptSelected() {
       this.saveConsent();
       if (this.analyticsConsent) {
         this.loadGoogleAnalytics();
       }
     },
-    
+
     rejectAll() {
       this.analyticsConsent = false;
       this.saveConsent();
     },
-    
+
     saveConsent() {
       const consentData = {
         analytics: this.analyticsConsent,
@@ -120,22 +125,20 @@ export default {
       localStorage.setItem('cookieConsent', JSON.stringify(consentData));
       this.showCookieBanner = false;
     },
-    
+
     loadAnalyticsIfConsented() {
       if (this.analyticsConsent) {
         this.loadGoogleAnalytics();
       }
     },
-    
+
     loadGoogleAnalytics() {
-      // Only load if not already loaded
       if (!window.gtag) {
-        // Load Google Analytics
         const script1 = document.createElement('script');
         script1.async = true;
         script1.src = 'https://www.googletagmanager.com/gtag/js?id=UA-138297422-1';
         document.head.appendChild(script1);
-        
+
         const script2 = document.createElement('script');
         script2.innerHTML = `
           window.dataLayer = window.dataLayer || [];
@@ -148,23 +151,95 @@ export default {
     }
   }
 }
-
-
 </script>
 
 <style>
 #app {
-  font-family: 'Avenir', Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  /* text-align: center; */
-  color: #2c3e50;
-  /* margin-top: 60px; */
-  
-}
-#cookiemessage {
-  max-width: 60vw;
-  margin: 2rem auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+.site-main {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------- Cookie banner */
+.cookie-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  max-width: 400px;
+  width: calc(100vw - 40px);
+  z-index: 1000;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 1.25rem;
+}
+.cookie-banner__header {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+.cookie-banner__text {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.cookie-banner__categories {
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.cookie-banner__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+.cookie-banner__row--toggle { cursor: pointer; }
+.cookie-banner__check { color: var(--primary); font-weight: 700; }
+.cookie-banner__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.cookie-banner__btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  transition: transform .15s ease, filter .15s ease;
+}
+.cookie-banner__btn:hover { transform: translateY(-1px); }
+.cookie-banner__btn--primary {
+  background: var(--brand-gradient);
+  color: #fff;
+  border: none;
+}
+.cookie-banner__btn--ghost {
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.cookie-banner__btn--reject {
+  background: transparent;
+  border-color: #e05260;
+  color: #e05260;
+}
+.cookie-banner__links {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.78rem;
+}
 </style>
