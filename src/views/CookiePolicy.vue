@@ -1,7 +1,7 @@
 <template>
   <div class="policy">
     <h1>Cookie Policy</h1>
-    <p class="policy__meta"><strong>Last updated:</strong> September 26, 2025</p>
+    <p class="policy__meta"><strong>Last updated:</strong> December 18, 2026</p>
 
     <h2>What Are Cookies</h2>
     <p>Cookies are small text files that are placed on your device when you visit a website. They help websites remember your preferences and improve your browsing experience.</p>
@@ -51,19 +51,13 @@
           <td>_ga</td>
           <td>Distinguishes unique users</td>
           <td>2 years</td>
-          <td>Google Analytics</td>
+          <td>Google Analytics 4</td>
         </tr>
         <tr>
-          <td>_ga_*</td>
-          <td>Maintains session state</td>
+          <td>_ga_X0S586YRYR</td>
+          <td>Persists session state for this GA4 property</td>
           <td>2 years</td>
-          <td>Google Analytics</td>
-        </tr>
-        <tr>
-          <td>_gid</td>
-          <td>Distinguishes unique users</td>
-          <td>24 hours</td>
-          <td>Google Analytics</td>
+          <td>Google Analytics 4</td>
         </tr>
       </tbody>
     </table>

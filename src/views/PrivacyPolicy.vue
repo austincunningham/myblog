@@ -1,14 +1,14 @@
 <template>
   <div class="policy">
     <h1>Privacy Policy</h1>
-    <p class="policy__meta"><strong>Last updated:</strong> September 26, 2025</p>
+    <p class="policy__meta"><strong>Last updated:</strong> December 18, 2026</p>
 
     <h2>Introduction</h2>
     <p>Austin Cunningham ("we," "our," or "us") operates https://austincunningham.ddns.net (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service.</p>
 
     <h2>Information We Collect</h2>
     <h3>Analytics Data</h3>
-    <p>With your consent, we use Google Analytics to collect information about how you use our website, including:</p>
+    <p>With your consent, we use Google Analytics 4 to collect information about how you use our website, including:</p>
     <ul>
       <li>Pages visited and time spent on pages</li>
       <li>Referral sources</li>

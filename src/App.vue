@@ -136,7 +136,7 @@ export default {
       if (!window.gtag) {
         const script1 = document.createElement('script');
         script1.async = true;
-        script1.src = 'https://www.googletagmanager.com/gtag/js?id=UA-138297422-1';
+        script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-X0S586YRYR';
         document.head.appendChild(script1);
 
         const script2 = document.createElement('script');
@@ -144,7 +144,7 @@ export default {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', 'UA-138297422-1');
+          gtag('config', 'G-X0S586YRYR');
         `;
         document.head.appendChild(script2);
       }
